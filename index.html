@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лист для Уміда • 20 років</title>
+  <style>
+    :root {
+      --bg: #0c0d11;
+      --card: #151720;
+      --card-hover: #1d202c;
+      --accent: #e05a47;
+      --gold: #e5b869;
+      --magic: #64b5f6;
+      --fruit: #b388ff;
+      --text: #f1f1f4;
+      --muted: #9899a6;
+      --border: #252836;
+
+      --parchment-1: #efe2c2;
+      --parchment-2: #dec797;
+      --ink: #2b1e12;
+      --ink-muted: #5c452c;
+      --wax: #8b1e24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ==================== ЕКРАН ЛИСТА (ПЕРША СТОРІНКА) ==================== */
+    .letter-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(229, 184, 105, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(100, 181, 246, 0.08), transparent 50%),
+        #0b0c10;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .letter-screen.opened {
+      opacity: 0;
+      transform: translateY(-40px) scale(0.96);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .parchment {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(165deg, var(--parchment-1), var(--parchment-2));
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 34px 26px 30px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        inset 0 0 36px rgba(120, 82, 38, 0.25);
+      border: 1px solid rgba(110, 74, 34, 0.35);
+      position: relative;
+      animation: letterFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes letterFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .parchment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid rgba(43, 30, 18, 0.18);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .letter-address {
+      font-family: Georgia, "Times New Roman", serif;
+      margin-bottom: 20px;
+    }
+
+    .letter-address .to-label {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .letter-address .recipient {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
+    .letter-address .details {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .letter-body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .letter-body p + p {
+      margin-top: 12px;
+    }
+
+    .open-letter-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .wax-btn {
+      background: radial-gradient(circle at 35% 30%, #b3262e, var(--wax));
+      color: #f8e8c8;
+      border: 2px solid rgba(255, 224, 160, 0.35);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(139, 30, 36, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wax-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(139, 30, 36, 0.6);
+    }
+
+    .wax-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint-small {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* ==================== ОСНОВНА СТОРІНКА ==================== */
+    .main-site {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease 0.15s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-site.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* РАНДОМНО РОЗКИДАНА АТРИБУТИКА ПО БОКАХ ПО ВСІЙ СТОРІНЦІ */
+    .scattered-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .scatter-item {
+      position: absolute;
+      pointer-events: auto;
+      background: rgba(21, 23, 32, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(4px);
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: floatScatter var(--dur, 5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .scatter-item:hover {
+      opacity: 1 !important;
+      transform: scale(1.14) rotate(0deg) !important;
+      border-color: rgba(229, 184, 105, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 5;
+    }
+
+    .scatter-item svg {
+      width: var(--icon-size, 48px);
+      height: var(--icon-size, 48px);
+    }
+
+    .scatter-label {
+      font-size: 0.64rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    @keyframes floatScatter {
+      0%, 100% {
+        transform: translateY(0px) rotate(var(--rot, 0deg));
+      }
+      50% {
+        transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 4deg));
+      }
+    }
+
+    /* ФОНОВІ ПЛАВАЮЧІ ЧАСТИНКИ */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.8); opacity: 0; }
+      20% { opacity: 0.35; }
+      80% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      max-width: 630px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ГОЛОВНИЙ ЕКРАН ОСНОВНОЇ СТОРІНКИ */
+    header {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(229, 184, 105, 0.08);
+      border: 1px solid rgba(229, 184, 105, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .reopen-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .reopen-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent);
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    h1:hover span {
+      transform: rotate(-2deg) scale(1.03);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(224, 90, 71, 0.25);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(229, 184, 105, 0.12);
+    }
+
+    /* СЕКЦІЇ */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* КОРОТКО ПРО УМІДА */
+    .traits {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .traits {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .trait-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .trait-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 184, 105, 0.4);
+      background: var(--card-hover);
+    }
+
+    .trait-badge {
+      font-size: 0.72rem;
+      color: var(--magic);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .trait-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .trait-card span.desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* СПОГАДИ: ГОРИЗОНТАЛЬНА АВТОПРОКРУТКА ПО КОЛУ */
+    .memories-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .auto-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .memories-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 184, 105, 0.45) var(--card);
+    }
+
+    .memories-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .memories-scroll::-webkit-scrollbar-track {
+      background: var(--card);
+      border-radius: 999px;
+    }
+
+    .memories-scroll::-webkit-scrollbar-thumb {
+      background: rgba(229, 184, 105, 0.45);
+      border-radius: 999px;
+    }
+
+    .memories-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+
+    .memory-card {
+      flex: 0 0 270px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    @media (min-width: 540px) {
+      .memory-card {
+        flex: 0 0 300px;
+      }
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224, 90, 71, 0.45);
+    }
+
+    .memory-card img.photo-view {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #14161f;
+      cursor: zoom-in;
+    }
+
+    .memory-card video {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #14161f;
+    }
+
+    .memory-body {
+      padding: 14px 16px;
+    }
+
+    .memory-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .memory-text {
+      color: var(--muted);
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    /* ЛАЙТБОКС ДЛЯ ПОВНОГО ПЕРЕГЛЯДУ ФОТО */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 12, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* РЕП-ПРИВІТАННЯ */
+    .rap-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .rap-lyrics {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    .rap-lyrics strong {
+      color: var(--gold);
+    }
+
+    /* ФІНАЛ */
+    footer {
+      padding: 48px 0 64px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .log-pose-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .final-note {
+      margin-top: 14px;
+      color: var(--gold);
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    /* ==================== МЕДІАЗАПИТИ: ТЕЛЕФОНИ ТА ПЛАНШЕТИ ==================== */
+
+    /* Планшети (від 600px до 1024px) */
+    @media (min-width: 600px) and (max-width: 1024px) {
+      .container {
+        max-width: 740px;
+        padding: 0 28px;
+      }
+
+      header {
+        min-height: 68vh;
+        padding: 40px 0;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .memory-card {
+        flex: 0 0 285px;
+      }
+
+      .scatter-item {
+        padding: 8px 10px;
+        opacity: 0.35 !important;
+      }
+
+      .scatter-item svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .scatter-label {
+        font-size: 0.58rem;
+      }
+
+      .lightbox-inner img {
+        max-width: 88vw;
+        max-height: 76vh;
+      }
+    }
+
+    /* Телефони (до 599px) */
+    @media (max-width: 599px) {
+      .letter-screen {
+        padding: 16px 12px;
+        align-items: center;
+      }
+
+      .parchment {
+        padding: 24px 18px 22px;
+        max-width: 100%;
+      }
+
+      .parchment-top {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+      }
+
+      .letter-address .recipient {
+        font-size: 1.35rem;
+      }
+
+      .letter-address .details {
+        font-size: 0.84rem;
+      }
+
+      .letter-body {
+        font-size: 0.94rem;
+        margin-bottom: 20px;
+      }
+
+      .wax-btn {
+        width: 100%;
+        padding: 13px 20px;
+        font-size: 0.95rem;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      header {
+        min-height: auto;
+        padding: 36px 0 38px;
+      }
+
+      .subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 22px;
+      }
+
+      .btn {
+        padding: 11px 16px;
+        font-size: 0.88rem;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+      }
+
+      .section-desc {
+        font-size: 0.88rem;
+        margin-bottom: 18px;
+      }
+
+      .memories-scroll {
+        gap: 12px;
+      }
+
+      .memory-card {
+        flex: 0 0 235px;
+      }
+
+      .memory-body {
+        padding: 11px 13px;
+      }
+
+      .rap-box {
+        padding: 15px;
+      }
+
+      .rap-lyrics {
+        font-size: 0.86rem;
+      }
+
+      footer {
+        padding: 36px 0 48px;
+      }
+
+      .scatter-item {
+        padding: 5px;
+        background: transparent;
+        border: none;
+        backdrop-filter: none;
+        opacity: 0.22 !important;
+      }
+
+      .scatter-item svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .scatter-label {
+        display: none;
+      }
+
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+
+      .lightbox-inner img {
+        max-width: 96vw;
+        max-height: 75vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ПЕРША СТОРІНКА: ЛИСТ ДЛЯ УМІДА ==================== -->
+  <div class="letter-screen" id="letterScreen">
+    <div class="parchment">
+      <div class="parchment-top">
+        <span>Совине послання</span>
+        <span>20 років</span>
+      </div>
+
+      <div class="letter-address">
+        <div class="to-label">Кому:</div>
+        <div class="recipient">УМІДУ</div>
+        <div class="details">Однокласнику, боксеру, своєму накама та мародеру</div>
+      </div>
+
+      <div class="letter-body">
+        <p>Уміде, тобі виповнюється 20.</p>
+        <p>
+          Усередині цього листа захований наш шкільний архів, трохи відсилок на Ван Піс і Гогвортс та реп-привітання, яке ми підготували спеціально для тебе.
+        </p>
+      </div>
+
+      <div class="open-letter-wrap">
+        <button class="wax-btn" onclick="openLetter()">Відкрити лист</button>
+        <span class="hint-small">Натисни, щоб розгорнути сторінку</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ДРУГА СТОРІНКА: ОСНОВНИЙ КОНТЕНТ ==================== -->
+  <div class="main-site" id="mainSite">
+    <div class="particles" id="particles"></div>
+    <div class="scattered-layer" id="scatteredLayer" aria-hidden="true"></div>
+
+    <header>
+      <div class="container">
+        <div class="top-bar">
+          <div class="tag-row">
+            <span class="tag">Уміду • 20</span>
+            <span class="tag">Накама зі школи</span>
+            <span class="tag">Мародери</span>
+          </div>
+          <button class="reopen-link" onclick="closeToLetter()">✉ Згорнути лист</button>
+        </div>
+
+        <h1>З Днем Народження, <span>Уміде</span></h1>
+        <p class="subtitle">
+          Від шкільних років до двадцяти: хай курс тримається як за Лог Посом, характер залишається міцним, а поруч завжди будуть свої люди.
+        </p>
+        <div class="btn-group">
+          <a href="#memories" class="btn">Гортати спогади</a>
+          <button class="btn btn-ghost" onclick="castLumos(this)">Люмос ✨</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <section id="about" class="reveal">
+        <h2 class="section-title">Коротко про Уміда</h2>
+        <p class="section-desc">Без зайвого пафосу, просто по-своєму.</p>
+
+        <div class="traits">
+          <div class="trait-card">
+            <span class="trait-badge">Накама • Команда</span>
+            <strong>Свій у компанії</strong>
+            <span class="desc">З тобою завжди легко і весело — хоч у компанії, хоч у випадковій пригоді.</span>
+          </div>
+
+          <div class="trait-card">
+            <span class="trait-badge">Воля • Бокс</span>
+            <strong>Тримає удар</strong>
+            <span class="desc">Характер у залі і в житті: спокійний, добрий, але не пасує перед труднощами.</span>
+          </div>
+
+          <div class="trait-card">
+            <span class="trait-badge">Фелікс Феліціс</span>
+            <strong>Фарт і вайб</strong>
+            <span class="desc">Нехай удача в 20 років працює на тебе так само стабільно, як зілля щастя.</span>
+          </div>
+
+          <div class="trait-card">
+            <span class="trait-badge">Однокласники</span>
+            <strong>Давня історія</strong>
+            <span class="desc">Знаємо один одного ще зі школи — є що згадати і є що ще побачити.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="memories" class="reveal">
+        <h2 class="section-title">Спогади та архів</h2>
+        <p class="section-desc">Стрічка крутиться по колу без зупинки — наведи курсор, щоб притримати, і натисни на фото, щоб відкрити повністю.</p>
+
+        <div class="memories-controls">
+          <span class="auto-hint" id="autoScrollStatus">Автопрокрутка по колу: увімкнена</span>
+          <button class="btn btn-ghost" id="toggleAutoBtn" onclick="toggleAutoScroll()">Пауза автопрокрутки</button>
+        </div>
+
+        <div class="memories-scroll" id="memoriesScroll">
+          <div class="memory-card">
+            <img class="photo-view" src="photo1.jpg" alt="photo1.jpg" onclick="openLightbox('photo1.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">Кадр #1</div>
+              <p class="memory-text">photo1.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="photo2.jpg" alt="photo2.jpg" onclick="openLightbox('photo2.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">Кадр #2</div>
+              <p class="memory-text">photo2.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="photo3.jpg" alt="photo3.jpg" onclick="openLightbox('photo3.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">Кадр #3</div>
+              <p class="memory-text">photo3.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="photo4.jpg" alt="photo4.jpg" onclick="openLightbox('photo4.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">Кадр #4</div>
+              <p class="memory-text">photo4.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="photo5.jpg" alt="photo5.jpg" onclick="openLightbox('photo5.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">Кадр #5</div>
+              <p class="memory-text">photo5.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <video src="vid1.mp4" controls playsinline></video>
+            <div class="memory-body">
+              <div class="memory-title">Відео #1</div>
+              <p class="memory-text">vid1.mp4</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <video src="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1989.mp4" controls playsinline></video>
+            <div class="memory-body">
+              <div class="memory-title">Відео #2</div>
+              <p class="memory-text">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1989.mp4</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1993.jpg" alt="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1993.jpg" onclick="openLightbox('e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1993.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1993.jpg</div>
+              <p class="memory-text">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_1993.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2004.jpg" alt="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2004.jpg" onclick="openLightbox('e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2004.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2004.jpg</div>
+              <p class="memory-text">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2004.jpg</p>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <img class="photo-view" src="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2021.jpg" alt="e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2021.jpg" onclick="openLightbox('e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2021.jpg')" />
+            <div class="memory-body">
+              <div class="memory-title">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2021.jpg</div>
+              <p class="memory-text">e5a1e38d-1f7c-448c-9217-b95eebb5d10b-1_all_2021.jpg</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rap" class="reveal">
+        <h2 class="section-title">Реп для Уміда</h2>
+        <p class="section-desc">Спеціально на двадцятку.</p>
+
+        <div class="rap-box">
+          <div class="rap-lyrics"><strong>[Репачок]</strong>
+Двадцятка - второй десяток
+На утро умидка сьедает яєць десяток
+Потом чешит своих пару пяток
+И идет на роботу чтобы грошей було пару лопаток
+Умид не смотрит на азиаток
+И никому не дает взяток (почти)
+Уважает ребяток
+Имеет хоп хей пару точок
+Иногда берет вкусну еду в лоточок
+И все в нього заебок
+И це йому на днюху міні репачок
+Красівий - с ріфмой тексточек</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="container reveal">
+      <div class="log-pose-box">
+        <p style="margin-bottom: 12px; color: var(--text); font-weight: 600;">
+          Побажання на 20-й рік
+        </p>
+        <button class="btn" onclick="giveToast(this)">
+          Забрати побажання 🏴‍☠️⚡
+        </button>
+        <div id="wish" class="final-note"></div>
+      </div>
+      <p>З Днем Народження, Уміде • 2026</p>
+    </footer>
+  </div>
+
+  <!-- ЛАЙТБОКС ЛИШЕ ДЛЯ ФОТО -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Закрити">✕</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const artifacts = [
+      {
+        label: 'Золотий знич',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M35 45 C15 28, 4 34, 8 46 C18 48, 28 50, 36 52" stroke="#f1f1f4" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M65 45 C85 28, 96 34, 92 46 C82 48, 72 50, 64 52" stroke="#f1f1f4" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="50" cy="54" r="14" fill="#e5b869" stroke="#b8862d" stroke-width="2"/>
+          <path d="M41 50 Q50 44 59 50" stroke="#fff3cd" stroke-width="1.5" fill="none"/>
+        </svg>`
+      },
+      {
+        label: 'Дари Смерті',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <polygon points="50,16 84,78 16,78" stroke="#64b5f6" stroke-width="3" fill="rgba(100,181,246,0.08)"/>
+          <circle cx="50" cy="57" r="20" stroke="#e5b869" stroke-width="2.5"/>
+          <line x1="50" y1="16" x2="50" y2="78" stroke="#f1f1f4" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        label: 'Люмос',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M52 14 L43 32 L54 32 L46 47" stroke="#e5b869" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="64" r="14" stroke="#f1f1f4" stroke-width="3"/>
+          <circle cx="67" cy="64" r="14" stroke="#f1f1f4" stroke-width="3"/>
+          <line x1="47" y1="64" x2="53" y2="64" stroke="#f1f1f4" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        label: 'Капелюх Гогвортсу',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M22 72 Q50 64 78 72 L64 42 L68 24 L46 34 L34 52 Z" fill="#6d4c41" stroke="#a1887f" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="73" rx="34" ry="7" fill="#5d4037" stroke="#a1887f" stroke-width="2"/>
+          <path d="M40 56 Q50 60 60 56" stroke="#3e2723" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: 'Фелікс Феліціс',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <rect x="44" y="18" width="12" height="10" rx="2" fill="#a1887f"/>
+          <path d="M42 28 L58 28 L66 48 C70 64, 62 80, 50 80 C38 80, 30 64, 34 48 Z" fill="rgba(229,184,105,0.28)" stroke="#e5b869" stroke-width="2.5"/>
+          <circle cx="48" cy="60" r="3" fill="#fff3cd"/>
+          <circle cx="55" cy="52" r="2" fill="#fff3cd"/>
+        </svg>`
+      },
+      {
+        label: 'Чарівна паличка',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <line x1="22" y1="78" x2="72" y2="28" stroke="#d7ccc8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="78" cy="22" r="4" fill="#64b5f6"/>
+          <path d="M78 12 L78 16 M78 28 L78 32 M68 22 L72 22 M84 22 L88 22" stroke="#64b5f6" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: 'Мітла Блискавка',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <line x1="18" y1="76" x2="66" y2="34" stroke="#8d6e63" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M62 38 L84 18 L88 28 L76 42 L86 44 L68 50 Z" fill="#e5b869" stroke="#b8862d" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        label: 'Послання сови',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <rect x="20" y="30" width="60" height="40" rx="5" fill="#efe2c2" stroke="#b8862d" stroke-width="2.5"/>
+          <path d="M20 32 L50 54 L80 32" stroke="#8d6e63" stroke-width="2.5" fill="none"/>
+          <circle cx="50" cy="52" r="6" fill="#8b1e24"/>
+        </svg>`
+      },
+      {
+        label: 'Мугівара',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M26 56 C26 34, 74 34, 74 56" fill="#e5b869" stroke="#b8862d" stroke-width="2.5"/>
+          <rect x="26" y="49" width="48" height="7" fill="#e05a47"/>
+          <ellipse cx="50" cy="58" rx="40" ry="10" fill="#f0c975" stroke="#b8862d" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        label: 'Гому-Гому но Мі',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 28 C50 16, 62 14, 65 21" stroke="#66bb6a" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="56" r="24" fill="#7e57c2" stroke="#b388ff" stroke-width="2.5"/>
+          <path d="M40 50 C40 44, 48 44, 48 50 C48 55, 42 56, 42 52" stroke="#e1bee7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M54 60 C54 54, 62 54, 62 60 C62 65, 56 66, 56 62" stroke="#e1bee7" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: 'Лог Пос',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <rect x="24" y="42" width="52" height="16" rx="5" fill="#8d6e63"/>
+          <circle cx="50" cy="50" r="20" fill="#1a1c26" stroke="#e5b869" stroke-width="3"/>
+          <polygon points="50,34 54,50 50,66 46,50" fill="#e05a47"/>
+          <circle cx="50" cy="50" r="3" fill="#f1f1f4"/>
+        </svg>`
+      },
+      {
+        label: 'Санторю (Зоро)',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <line x1="22" y1="74" x2="78" y2="26" stroke="#90caf9" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="22" y1="26" x2="78" y2="74" stroke="#90caf9" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="18" y1="50" x2="82" y2="50" stroke="#66bb6a" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: 'М’ясо Луффі',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <line x1="18" y1="50" x2="82" y2="50" stroke="#f1f1f4" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="18" cy="46" r="5" fill="#f1f1f4"/>
+          <circle cx="18" cy="54" r="5" fill="#f1f1f4"/>
+          <circle cx="82" cy="46" r="5" fill="#f1f1f4"/>
+          <circle cx="82" cy="54" r="5" fill="#f1f1f4"/>
+          <rect x="30" y="34" width="40" height="32" rx="14" fill="#d84315" stroke="#ffab91" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        label: 'Ден Ден Муші',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M24 68 L76 68 C78 60, 70 56, 62 58 L30 58 C22 58, 20 64, 24 68 Z" fill="#ffcc80"/>
+          <circle cx="48" cy="44" r="16" fill="#ec407a" stroke="#f48fb1" stroke-width="2.5"/>
+          <path d="M48 44 C48 39, 53 39, 53 44 C53 49, 43 49, 43 42" stroke="#fff" stroke-width="2" fill="none"/>
+          <line x1="66" y1="58" x2="66" y2="42" stroke="#ffcc80" stroke-width="3"/>
+          <line x1="73" y1="58" x2="73" y2="42" stroke="#ffcc80" stroke-width="3"/>
+          <circle cx="66" cy="40" r="3" fill="#fff"/>
+          <circle cx="73" cy="40" r="3" fill="#fff"/>
+        </svg>`
+      },
+      {
+        label: 'Wanted • Накама',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <rect x="26" y="18" width="48" height="64" rx="4" fill="#efe2c2" stroke="#b8862d" stroke-width="2.5"/>
+          <rect x="33" y="32" width="34" height="26" fill="#5c452c" opacity="0.35"/>
+          <line x1="34" y1="25" x2="66" y2="25" stroke="#8b1e24" stroke-width="3"/>
+          <line x1="34" y1="68" x2="66" y2="68" stroke="#2b1e12" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        label: 'Штурвал Гоїнг Меррі',
+        svg: `<svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="22" stroke="#d4a373" stroke-width="4"/>
+          <circle cx="50" cy="50" r="7" fill="#e5b869"/>
+          <line x1="50" y1="16" x2="50" y2="84" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="16" y1="50" x2="84" y2="50" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="26" y1="26" x2="74" y2="74" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="74" y1="26" x2="26" y2="74" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    function scatterArtifacts() {
+      const layer = document.getElementById('scatteredLayer');
+      layer.innerHTML = '';
+
+      const shuffled = [...artifacts].sort(() => Math.random() - 0.5);
+      const itemsToPlace = [...shuffled, ...shuffled.slice(0, 6)];
+
+      const total = itemsToPlace.length;
+      itemsToPlace.forEach((item, index) => {
+        const el = document.createElement('div');
+        el.className = 'scatter-item';
+
+        const isLeft = index % 2 === 0;
+        const baseTop = (index / total) * 92 + 2;
+        const randomTopOffset = (Math.random() - 0.5) * 3.5;
+        const topPercent = Math.max(2, Math.min(94, baseTop + randomTopOffset));
+
+        const sideOffset = (Math.random() * 14 + 1.5).toFixed(1);
+        if (isLeft) {
+          el.style.left = sideOffset + '%';
+        } else {
+          el.style.right = sideOffset + '%';
+        }
+
+        el.style.top = topPercent.toFixed(1) + '%';
+
+        const iconSize = Math.floor(38 + Math.random() * 24);
+        const rot = Math.floor((Math.random() - 0.5) * 28);
+        const dur = (4.2 + Math.random() * 3.5).toFixed(1) + 's';
+        const delay = (Math.random() * 3).toFixed(1) + 's';
+        const opacity = (0.55 + Math.random() * 0.35).toFixed(2);
+
+        el.style.setProperty('--icon-size', iconSize + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.setProperty('--dur', dur);
+        el.style.setProperty('--delay', delay);
+        el.style.opacity = opacity;
+
+        el.innerHTML = `${item.svg}<span class="scatter-label">${item.label}</span>`;
+        layer.appendChild(el);
+      });
+    }
+
+    scatterArtifacts();
+
+    function openLetter() {
+      document.getElementById('letterScreen').classList.add('opened');
+      document.getElementById('mainSite').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add('visible');
+          }
+        });
+      }, 150);
+    }
+
+    function closeToLetter() {
+      document.getElementById('letterScreen').classList.remove('opened');
+      document.getElementById('mainSite').classList.remove('active');
+    }
+
+    /* ВІЧНА ГОРИЗОНТАЛЬНА АВТОПРОКРУТКА ПО КОЛУ */
+    const memoriesScroll = document.getElementById('memoriesScroll');
+    const toggleAutoBtn = document.getElementById('toggleAutoBtn');
+    const autoScrollStatus = document.getElementById('autoScrollStatus');
+
+    const originalCards = Array.from(memoriesScroll.children);
+    originalCards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      memoriesScroll.appendChild(clone);
+    });
+
+    let autoScrollEnabled = true;
+    let isHovered = false;
+    let isLightboxOpen = false;
+
+    function updateAutoScrollUI() {
+      if (!autoScrollEnabled) {
+        autoScrollStatus.textContent = 'Автопрокрутка по колу: вимкнена';
+        toggleAutoBtn.textContent = 'Увімкнути автопрокрутку';
+      } else if (isHovered || isLightboxOpen) {
+        autoScrollStatus.textContent = 'Автопрокрутка по колу: пауза';
+        toggleAutoBtn.textContent = 'Пауза автопрокрутки';
+      } else {
+        autoScrollStatus.textContent = 'Автопрокрутка по колу: увімкнена';
+        toggleAutoBtn.textContent = 'Пауза автопрокрутки';
+      }
+    }
+
+    function toggleAutoScroll() {
+      autoScrollEnabled = !autoScrollEnabled;
+      updateAutoScrollUI();
+    }
+
+    function wrapInfiniteScroll() {
+      const halfWidth = memoriesScroll.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+      if (memoriesScroll.scrollLeft >= halfWidth) {
+        memoriesScroll.scrollLeft -= halfWidth;
+      } else if (memoriesScroll.scrollLeft <= 0) {
+        memoriesScroll.scrollLeft += halfWidth;
+      }
+    }
+
+    memoriesScroll.addEventListener('scroll', wrapInfiniteScroll, { passive: true });
+
+    memoriesScroll.addEventListener('mouseenter', () => {
+      isHovered = true;
+      updateAutoScrollUI();
+    });
+
+    memoriesScroll.addEventListener('mouseleave', () => {
+      isHovered = false;
+      updateAutoScrollUI();
+    });
+
+    memoriesScroll.addEventListener('touchstart', () => {
+      isHovered = true;
+      updateAutoScrollUI();
+    }, { passive: true });
+
+    memoriesScroll.addEventListener('touchend', () => {
+      isHovered = false;
+      updateAutoScrollUI();
+    });
+
+    setInterval(() => {
+      if (!autoScrollEnabled || isHovered || isLightboxOpen) return;
+      const anyPlaying = Array.from(memoriesScroll.querySelectorAll('video')).some(v => !v.paused);
+      if (anyPlaying) return;
+
+      const halfWidth = memoriesScroll.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+
+      memoriesScroll.scrollLeft += 1;
+      if (memoriesScroll.scrollLeft >= halfWidth) {
+        memoriesScroll.scrollLeft -= halfWidth;
+      }
+    }, 18);
+
+    /* ЛАЙТБОКС ДЛЯ ПОВНОГО ПЕРЕГЛЯДУ ЛИШЕ ФОТО */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxImg.alt = src;
+      lightboxCaption.textContent = src;
+      lightbox.classList.add('open');
+      isLightboxOpen = true;
+      updateAutoScrollUI();
+    }
+
+    function closeLightbox(event) {
+      if (event) event.stopPropagation();
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+      isLightboxOpen = false;
+      updateAutoScrollUI();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isLightboxOpen) {
+        closeLightbox();
+      }
+    });
+
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (8 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.background = i % 2 === 0 ? '#e5b869' : '#64b5f6';
+      particlesContainer.appendChild(p);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    let lumosOn = false;
+    function castLumos(btn) {
+      lumosOn = !lumosOn;
+      document.body.style.background = lumosOn
+        ? 'radial-gradient(circle at 50% 15%, #1d2436 0%, #0c0d11 65%)'
+        : '#0c0d11';
+      btn.textContent = lumosOn ? 'Нокс 🌑' : 'Люмос ✨';
+    }
+
+    const wishes = [
+      'Уміде, хай удача буде як Фелікс Феліціс, а поруч завжди будуть свої накама!',
+      'З 20-річчям! Тримай удар у будь-якій ситуації і знайди свій головний скарб.',
+      'Хай Патронус відганяє будь-яку нудьгу, а компанія завжди буде на зв’язку!'
+    ];
+    let wishIndex = 0;
+
+    function giveToast(btn) {
+      const box = btn.parentElement;
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+
+      document.getElementById('wish').textContent = wishes[wishIndex];
+      wishIndex = (wishIndex + 1) % wishes.length;
+    }
+  </script>
+
+</body>
+</html>
